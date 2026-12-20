@@ -59,7 +59,11 @@ jobs:
           -Dsonar.exclusions=docs/**
           -Dsonar.qualitygate.wait=true
 
-      # 6. Preparar Docker Buildx
+      # 6. Preparar emulação QEMU, para construir a imagem também para arm64 (Macs com chip Apple)
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+
+      # Preparar Docker Buildx
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
 
@@ -76,6 +80,8 @@ jobs:
         with:
           context: .
           push: true
+          # Imagem multi-arquitetura: PCs Intel/AMD (amd64) e Macs com chip Apple (arm64)
+          platforms: linux/amd64,linux/arm64
           tags: joaoopt11/battleship-game:latest
 
       # 8. Gerar e atualizar documentação
