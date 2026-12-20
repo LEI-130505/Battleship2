@@ -82,6 +82,10 @@ jobs:
       - name: Generate Maven site
         run: mvn -B site
 
+      # O mvn site gera um index.html por cima do nosso; repor o index.html do repositório
+      - name: Restore custom index.html
+        run: git checkout -- docs/index.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
