@@ -2,6 +2,8 @@
 # VIDEO!
 https://youtu.be/v_jLcIhTldE
 
+# APP ONLINE (SnapDeploy)
+https://battleship-130505-9de33.containers.snapdeploy.app
 
 # PROMPT TREINO AI
 
